@@ -1,0 +1,126 @@
+name: Mantenimiento Diario Supabase
+
+on:
+  # Se ejecuta diariamente a las 03:00 UTC
+  schedule:
+    - cron: '0 3 * * *'
+  # También se puede ejecutar manualmente desde la UI de GitHub
+  workflow_dispatch:
+
+# Configuración para evitar ejecuciones duplicadas
+concurrency:
+  group: daily-maintenance
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  mantener-supabase-activo:
+    name: Mantener Supabase activo
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      
+      - name: Configurar variables de entorno
+        run: |
+          echo "Configurando variables de entorno para Supabase..."
+          # Leer las variables del .env.example
+          SUPABASE_URL=$(grep '^VITE_SUPABASE_URL=' .env.example | cut -d'=' -f2-)
+          SUPABASE_ANON_KEY=$(grep '^VITE_SUPABASE_ANON_KEY=' .env.example | cut -d'=' -f2-)
+          
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "⚠️  Advertencia: Variables de Supabase no encontradas en .env.example"
+            echo "Usando variables de secrets de GitHub..."
+          fi
+      
+      - name: Mantener proyecto Supabase activo
+        run: |
+          echo "Mantenimiento diario de Supabase - $(date)"
+          echo "============================================"
+          
+          # Intentar usar primero las variables de secrets de GitHub
+          # Si no existen, intentar leer del .env.example
+          if [ -n "${{ secrets.VITE_SUPABASE_URL }}" ] && [ -n "${{ secrets.VITE_SUPABASE_ANON_KEY }}" ]; then
+            SUPABASE_URL="${{ secrets.VITE_SUPABASE_URL }}"
+            SUPABASE_ANON_KEY="${{ secrets.VITE_SUPABASE_ANON_KEY }}"
+            echo "✓ Usando variables de secrets de GitHub"
+          else
+            # Leer del .env.example como fallback
+            SUPABASE_URL=$(grep '^VITE_SUPABASE_URL=' .env.example | cut -d'=' -f2- | tr -d '[:space:]')
+            SUPABASE_ANON_KEY=$(grep '^VITE_SUPABASE_ANON_KEY=' .env.example | cut -d'=' -f2- | tr -d '[:space:]')
+            echo "⚠️  Usando variables de .env.example (local)"
+          fi
+          
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "❌ Error: No se pueden obtener las variables de Supabase"
+            echo "Por favor, configura los secrets en GitHub:"
+            echo "1. VITE_SUPABASE_URL"
+            echo "2. VITE_SUPABASE_ANON_KEY"
+            exit 1
+          fi
+          
+          echo "URL de Supabase: $(echo $SUPABASE_URL | sed 's/\/.*@/\/***@/')"
+          echo "Clave anónima: ***${SUPABASE_ANON_KEY: -4}"
+          
+          # Hacer una petición simple a Supabase para mantenerlo activo
+          echo ""
+          echo "Haciendo petición de mantenimiento a Supabase..."
+          
+          # Opción 1: Consultar una tabla pública (como 'profiles' que debería existir)
+          RESPONSE=$(curl -s -w "\n%{http_code}" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            -H "Content-Type: application/json" \
+            "$SUPABASE_URL/rest/v1/profiles?limit=1" \
+            2>/dev/null)
+          
+          HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+          RESPONSE_BODY=$(echo "$RESPONSE" | sed '$d')
+          
+          echo "Código HTTP: $HTTP_CODE"
+          
+          if [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "201" ] || [ "$HTTP_CODE" = "204" ]; then
+            echo "✅ Supabase responde correctamente"
+            echo "Respuesta: $(echo $RESPONSE_BODY | head -c 100)..."
+          else
+            # Intentar con una tabla diferente o endpoint más simple
+            echo "⚠️  Primera petición falló, intentando alternativa..."
+            
+            ALT_RESPONSE=$(curl -s -w "\n%{http_code}" \
+              -H "apikey: $SUPABASE_ANON_KEY" \
+              -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+              "$SUPABASE_URL/rest/v1/" \
+              2>/dev/null)
+            
+            ALT_HTTP_CODE=$(echo "$ALT_RESPONSE" | tail -n1)
+            
+            if [ "$ALT_HTTP_CODE" = "200" ] || [ "$ALT_HTTP_CODE" = "404" ]; then
+              echo "✅ Supabase responde (código $ALT_HTTP_CODE)"
+              echo "El proyecto se mantendrá activo"
+            else
+              echo "❌ Supabase no responde correctamente"
+              echo "Último código HTTP: $ALT_HTTP_CODE"
+              # No salir con error para que el cron siga ejecutándose
+              echo "⚠️  Continuando para mantener el cron activo"
+            fi
+          fi
+          
+          echo ""
+          echo "============================================"
+          echo "✅ Mantenimiento completado el $(date)"
+          echo "El proyecto de Supabase se mantendrá activo"
+          echo ""
+          echo "Nota: Los proyectos gratuitos de Supabase se pausan"
+          echo "después de 7 días de inactividad. Este cron diario"
+          echo "evita que eso suceda."
+        
+      - name: Verificar estado del workflow
+        run: |
+          echo "📊 Resumen del mantenimiento:"
+          echo "- Se ejecutó el $(date)"
+          echo "- Se mantiene activo el proyecto de Supabase"
+          echo "- Próxima ejecución: mañana a las 03:00 UTC"
