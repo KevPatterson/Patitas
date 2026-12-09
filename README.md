@@ -1,4 +1,15 @@
+<div align="center">
+
 # 🐾 Patitas — Ayudemos a que vuelvan a casa
+
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
+
+**Plataforma comunitaria para reportar mascotas perdidas y encontradas y promover adopciones responsables.**
+
+</div>
 
 **Plataforma comunitaria para reencontrar mascotas perdidas, reportar encontradas y promover adopciones responsables.**
 
@@ -13,7 +24,7 @@ Patitas centraliza en un único lugar lo que hoy se dispersa en estados de Whats
 - [🐾 Patitas — Ayudemos a que vuelvan a casa](#-patitas--ayudemos-a-que-vuelvan-a-casa)
   - [📋 Índice](#-índice)
   - [✨ Características principales](#-características-principales)
-    - [� Búsqueda y filtrado](#-búsqueda-y-filtrado)
+    - [🔍 Búsqueda y filtrado](#-búsqueda-y-filtrado)
     - [📍 Geolocalización](#-geolocalización)
     - [🤖 Sistema de IA (infraestructura completa)](#-sistema-de-ia-infraestructura-completa)
     - [📱 PWA y Compartir](#-pwa-y-compartir)
@@ -81,7 +92,7 @@ Patitas centraliza en un único lugar lo que hoy se dispersa en estados de Whats
 
 ## ✨ Características principales
 
-### � Búsqueda y filtrado
+### 🔍 Búsqueda y filtrado
 - **Full-text search** optimizado con PostgreSQL (`tsvector` + `pg_trgm`)
 - Filtros por tipo (perdida, encontrada, adopción, etc.)
 - Filtros geográficos (provincia, municipio)
@@ -691,25 +702,11 @@ chore(deps): actualizado React a v19
 
 ---
 
-## 📊 Estado del proyecto
+## 📊 Estado de implementación
 
-### Progreso general: ~35% completado
+El repositorio mantiene un documento de seguimiento técnico con funcionalidades implementadas y pendientes. Las cifras y estados que aparecen en ese material son una fotografía de una etapa de desarrollo, no una métrica de disponibilidad ni una certificación de que cada flujo esté completo.
 
-| Área | Estado | Notas |
-|------|--------|-------|
-| **Autenticación** | ✅ 100% | Email, OAuth, recuperación |
-| **Perfiles** | ✅ 100% | Públicos, dashboard, avatares |
-| **Publicaciones** | ✅ 90% | CRUD, wizard, imágenes |
-| **Búsqueda** | ✅ 85% | Full-text, filtros, paginación |
-| **Mapa** | 🟨 60% | Estructura lista, falta integración |
-| **Notificaciones** | ✅ 100% | Real-time, subscripciones |
-| **Coincidencias (IA)** | 🟨 70% | Infraestructura completa, falta IA real |
-| **Moderación** | 🟨 40% | Reportes funcionando, panel básico |
-| **Adopciones** | 🟨 50% | Solicitudes OK, falta panel completo |
-| **Testing** | 🟥 10% | Configuración lista, faltan tests |
-| **Seguridad** | ✅ 100% | RLS, rate limiting, headers |
-| **SEO / GEO** | ✅ 100% | Meta tags, JSON-LD, `llms.txt` y HTML para bots |
-| **Design System** | ✅ 100% | Anime Edition completo |
+Consulta el [documento de estado de implementación](./docs/ESTADO_IMPLEMENTACION.md) y valida cada funcionalidad directamente en el entorno antes de considerar el proyecto listo para producción.
 
 ### Implementado ✅
 
