@@ -11,8 +11,6 @@
 
 </div>
 
-**Plataforma comunitaria para reencontrar mascotas perdidas, reportar encontradas y promover adopciones responsables.**
-
 Patitas centraliza en un único lugar lo que hoy se dispersa en estados de WhatsApp, Instagram y Facebook: información estructurada, buscable, geolocalizada y orientada a resultados reales.
 
 **Contexto inicial:** Cuba (provincias y municipios). La arquitectura permite expandirse a otros países.
@@ -70,7 +68,7 @@ Patitas centraliza en un único lugar lo que hoy se dispersa en estados de Whats
     - [Código](#código)
     - [Accesibilidad](#accesibilidad)
   - [📊 Estado del proyecto](#-estado-del-proyecto)
-    - [Progreso general: ~35% completado](#progreso-general-35-completado)
+    - [Estado de implementación](#-estado-de-implementación)
     - [Implementado ✅](#implementado-)
     - [Pendiente ⏳](#pendiente-)
   - [📚 Documentación completa](#-documentación-completa)
